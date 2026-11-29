@@ -1,111 +1,83 @@
-// =========================
-// REDUCED MOTION CHECK
-// =========================
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const todoInput = document.getElementById("todo-input");
+const btnAdd = document.getElementById("btnAdd");
+const todoList = document.getElementById("todo-list");
+let tasks = [];
 
+let savedTasks = localStorage.getItem("tasks");
 
-// =========================
-// CURSOR GLOW
-// =========================
-function initCursorGlow() {
-    if (prefersReducedMotion) return;
-
-    const glow = document.querySelector('.cursor-glow');
-    if (!glow) return;
-
-    window.addEventListener('mousemove', (e) => {
-        glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-    });
+if (savedTasks !== null) {
+    tasks = JSON.parse(savedTasks);
 }
 
-
-
-function initScrollReveal() {
-    const items = document.querySelectorAll('.reveal');
-    if (!items.length) return;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.2 });
-
-    items.forEach((el) => observer.observe(el));
-}
-
-
-
-function animateCounter(el) {
-    const target = parseInt(el.dataset.target, 10) || 0;
-    const duration = 1400;
-    const start = performance.now();
-
-    function tick(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-        el.textContent = Math.round(target * eased).toLocaleString();
-
-        if (progress < 1) {
-            requestAnimationFrame(tick);
-        } else {
-            el.textContent = target.toLocaleString();
-        }
-    }
-
-    requestAnimationFrame(tick);
-}
-
-function initStatCounters() {
-    const stats = document.querySelectorAll('.stat-num');
-    if (!stats.length) return;
-
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        stats.forEach((el) => {
-            el.textContent = (parseInt(el.dataset.target, 10) || 0).toLocaleString();
-        });
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.4 });
-
-    stats.forEach((el) => observer.observe(el));
-}
-
-
-
-function initContactForm() {
-    const form = document.getElementById('contactForm');
-    const status = document.getElementById('formStatus');
-    if (!form || !status) return;
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = form.querySelector('input[type="email"]');
-        status.textContent = `Signal received from ${input.value}. Clearance pending.`;
-        form.reset();
-    });
-}
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    initCursorGlow();
-    initScrollReveal();
-    initStatCounters();
-    initContactForm();
+tasks.forEach((task) => {
+    renderTask(task);
 });
+
+updateTask();
+updateTaskcompleted();
+btnAdd.addEventListener("click", () => {
+    const taskText = todoInput.value.trim();
+    if (taskText === "") return;
+
+    const newTask = {
+        id: Date.now(),
+        text: taskText,
+        completed: false
+    };
+
+    tasks.push(newTask);
+    todoInput.value = "";
+    updateTask();
+    updateTaskcompleted();
+    saveTask();
+    renderTask(newTask);
+});
+
+function updateTask() {
+    const totalTask = document.querySelector(".total-task-count");
+    totalTask.textContent = tasks.length;
+}
+function updateTaskcompleted() {
+    const completedTask = tasks.filter((task) => task.completed).length;
+    const completedCount = document.querySelector(".completed-count");
+    completedCount.textContent = `${completedTask}/${tasks.length}`;
+}
+
+function renderTask(task) {
+    const li = document.createElement("li");
+    li.setAttribute("data-id", task.id);
+    li.classList.toggle("completed", task.completed);
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+    checkbox.addEventListener("change", () => {
+        task.completed = checkbox.checked;
+        li.classList.toggle("completed", task.completed);
+        saveTask();
+        updateTaskcompleted();
+    });
+
+    const taskText = document.createElement("span");
+    taskText.textContent = task.text;
+
+    li.append(checkbox, taskText);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => {
+        tasks = tasks.filter((item) => item.id !== task.id);
+        li.remove();
+        saveTask();
+        updateTask();
+        updateTaskcompleted();
+    });
+
+    li.append(deleteButton);
+    todoList.appendChild(li);
+}
+
+function saveTask() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}

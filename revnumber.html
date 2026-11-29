@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="">Enter value</label>
+    <input type="text" id="numValue" placeholder="enter number">
+    <button onclick="numberRev()">Reverse</button>
+    <h1 id="result"></h1>
+
+    <script>
+        function numberRev() {
+            let revrse = 0;
+            let num = document.getElementById("numValue").value;
+            while (num > 0) {
+                let didgit = num % 10;
+                revrse = revrse * 10 + didgit;
+                num = Math.floor(num / 10);
+            }
+            document.getElementById("result").innerHTML = revrse;
+        }
+    </script>
+</body>
+
+</html>

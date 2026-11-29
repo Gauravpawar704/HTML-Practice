@@ -1,68 +1,98 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-        * {
-            background-color: #035352;
+</head>
+<body>
+    <input type="number" name="" id="value" placeholder="enter number">
+    <button onclick="addNumber()">Add number</button>
+    <button onclick="sum()">Calculate sum</button>
+    <p id="numbers"></p>
+    <h3 id="result"></h3>
+    <script>
+        let arr = [];
+        function addNumber() {
+            const input = document.getElementById("value");
+            if (input.value === "") {
+                document.getElementById("result").textContent = "Please enter a number.";
+                return;
+            }
+
+            arr.push(Number(input.value));
+            document.getElementById("numbers").textContent = "Numbers: " + arr.join(", ");
+            document.getElementById("result").textContent = "";
+            input.value = "";
+            input.focus();
         }
 
-        .conatiner {
-            display: grid;
-            grid-gap: 1rem;
-            grid-template-areas: 'head main '
-                'sidebar  main'
-                'footer  footer';
-        }
+        function sum() {
+            if (arr.length === 0) {
+                document.getElementById("result").textContent = "Please add a number first.";
+                return;
+            }
 
-
-        .box {
-            border: 3px solid antiquewhite;
-            background-color: #f3e8bc;
+            const total = arr.reduce((sum, number) => sum + number, 0);
+            document.getElementById("result").textContent = "Sum: " + total;
         }
+    </script>
+</body>
+</html> --><!DOCTYPE html>
+<html lang="en">
 
-        #head {
-            grid-area: head;
-        }
-
-        #sidebar {
-            grid-area: sidebar;
-        }
-
-        #main {
-            grid-area: main;
-        }
-
-        footer {
-            grid-area: footer;
-        }
-    </style>
+<head>
+    <title>Array Sum</title>
 </head>
 
 <body>
-    <div class="conatiner">
-        <div id="head" class="box">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reiciendis et officiis, repellendus maxime natus
-            voluptatum delectus beatae temporibus dolorum repellat minima ipsam dolores distinctio omnis! Impedit, modi
-            ipsum quo optio tempora sapiente pariatur? Nobis!
-        </div>
-        <div id="sidebar" class="box">
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem magni rerum ipsam a optio itaque fugit
-            culpa! Iure blanditiis nesciunt quis laudantium sed? Sint at reiciendis, corporis perspiciatis inventore
-            reprehenderit id quasi exercitationem eius?
-        </div>
-        <div id="main" class="box">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa labore, ab tenetur ex quidem possimus
-            pariatur sapiente ullam veniam atque, et amet iure temporibus accusantium quibusdam praesentium laborum nemo
-            aperiam.
-        </div>
-    </div>
-    <footer class="box">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque illo velit cum.
-    </footer>
+    <h2>Enter Numbers</h2>
+    <input type="number" id="value" placeholder="Enter number">
+    <button onclick="addNumber()">Add Number</button>
+    <button onclick="sum()">Calculate Sum</button>
+    <p id="numbers"></p>
+    <h3 id="result"></h3>
+    <script>
+        let arr = [];
+
+        function addNumber() {
+
+            const input = document.getElementById("value");
+
+            if (input.value === "") {
+                document.getElementById("result").textContent =
+                    "Please enter a number.";
+                return;
+            }
+
+            arr.push(Number(input.value));
+
+            document.getElementById("numbers").textContent =
+                "Numbers: " + arr.join(", ");
+
+            input.value = "";
+            input.focus();
+        }
+
+        function sum() {
+
+            if (arr.length === 0) {
+                document.getElementById("result").textContent =
+                    "Please add a number first.";
+                return;
+            }
+
+            let total = 0;
+
+            for (let i = 0; i < arr.length; i++) {
+                total = total + arr[i];
+            }
+
+            document.getElementById("result").textContent =
+                "Sum: " + total;
+        }
+    </script>
 </body>
 
 </html>

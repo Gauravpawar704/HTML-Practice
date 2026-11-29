@@ -1,0 +1,250 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" name="" id="value" placeholder="enter number">
+    <button onclick="fact()">Submit</button>
+    <h3 id="result"></h3>
+    <script>
+        let num = document.getElementById("value").value;
+        function fact(num) {
+            console.log(num)
+            let fact = 1;
+
+            for (let i = 1; i <= num; i++) {
+                fact *= i;
+            }
+            return fact;
+            console.log(fact)
+            document.getElementById("result").innerHTML = fact;
+        }
+        // let btnFact = document.getElementById("btn");
+        // btnFact.addEventListener("click", () => {
+        //     let num = document.getElementById("value").value;
+        //     let fact = 1;
+
+        //     console.log("click");
+        //     for (let i = 1; i <= num; i++) {
+        //         fact *= i;
+        //     }
+        //     let result = document.getElementById("result");
+        //     result.textContent = fact;
+        // });
+    </script>
+</body>
+
+</html> -->
+
+
+<!-- with function and function call  -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="value" placeholder="enter number">
+    <button id="btnFact">Submit</button>
+    <h3 id="result"></h3>
+    <script>
+        function fact(num) {
+            let fact = 1;
+
+            for (let i = 1; i <= num; i++) {
+                fact *= i;
+            }
+            return fact;
+        }
+
+        let btnFact = document.getElementById("btnFact");
+        btnFact.addEventListener("click", () => {
+            let num = Number(document.getElementById("value").value);
+
+            let result = document.getElementById("result");
+            result.textContent = fact(num);
+            
+        })
+    </script>
+</body>
+</html> -->
+
+<!-- reverse number -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="value" placeholder="enter number">
+    <button onclick="rev()">Submit</button>
+    <h3 id="result"></h3>
+
+    <script>
+        function rev(){
+            let num=document.getElementById("value").value;
+            let rev=0;
+            while(num>0){
+                let digit=num%10;
+                rev=rev*10+digit;
+                num=Math.floor(num/10);
+            }
+             document.getElementById("result").innerHTML = rev;
+        }
+    </script>
+</body>
+</html> -->
+
+<!-- Sum of all number -->
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Enter number</h2>
+    <input type="number" id="value" placeholder="Enter number:">
+    <button id="btnAdd" onclick="addNumber()">Add number</button>
+    <button id="btnSum" onclick="sum()">Submit</button>
+    <p id="numbers"></p>
+    <h3 id="results"></h3>
+    <script>
+        let arr = [];
+        function addNumber() {
+            const input = document.getElementById("value");
+
+            if (input.value === "") {
+                document.getElementById("numbers").textContent = "Please enter number"
+                return;
+            }
+
+            arr.push(Number(input.value));
+            document.getElementById("numbers").textContent = "Numbers: " + arr.join(", ");
+
+            input.value = "";
+            input.focus();
+        }
+
+        function sum() {
+            if (arr.length=== 0) {
+                document.getElementById("results").textContent = "Please enter number"
+                return;
+            }
+
+            let total = 0;
+            for (let i = 0; i < arr.length; i++) {
+                total += arr[i];
+            }
+
+            document.getElementById("results").textContent = "Sum: " + total;
+        }
+    </script>
+</body>
+
+</html> -->
+
+<!-- Sum of all given number like 1234 -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" id="number" placeholder="enter number">
+    <button id="add" onclick="sum()">Submit</button>
+    <h3 id="result"></h3>
+    <script>
+        function sum() {
+            let number = Number(document.getElementById("number").value);
+
+            let sum = 0;
+
+            while (number > 0) {
+                sum += number % 10;
+                number = Math.floor(number / 10);
+            }
+            document.getElementById("result").textContent = sum;
+
+        }
+    </script>
+</body>
+
+</html> -->
+
+<!-- sort number in javascript -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" name="" id="number">
+    <button id="addNumber" onclick="addNumber()">Add number</button>
+    <button id="subNumber" onclick="sort()">submit number</button>
+    <p id="value"></p>
+    <h3 id="result"></h3>
+    <script>
+        let arr = [];
+        function addNumber() {
+            let input = document.getElementById("number")
+
+            if (input.value === "") {
+                document.getElementById("value").textContent = "please enter number"
+                return;
+            }
+
+            arr.push(Number(input.value));
+            document.getElementById("value").textContent = "Numbers: " + arr.join(", ");
+
+
+            input.value = "";
+            input.focus();
+        }
+
+        function sort() {
+            if (arr.length === 0) {
+                document.getElementById("value").textContent = "please enter first number"
+                return;
+            }
+
+            for (let i = 0; i < arr.length - 1; i++) {
+                for (let j = 0; j < arr.length - 1; j++) {
+                    if (arr[j] > arr[j + 1]) {
+                        let temp = arr[j];
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                    }
+                }
+            }
+            for (let k = 0; k < arr.length; k++) {
+                document.getElementById("result").textContent = arr.join(", ");
+            }
+        }
+    </script>
+</body>
+
+</html>

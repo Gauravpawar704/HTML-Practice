@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" placeholder="enter number" id="numValue">
+    <button onclick="sumNum()">Sum Digits</button>
+    <h1 id="result"></h1>
+    <script>
+        function sumNum() {
+            let number = Number(document.getElementById("numValue").value);
+            let sum = 0;
+
+            while (number > 0) {
+                sum += number % 10;
+                number = Math.floor(number / 10);
+            }
+            document.getElementById("result").textContent = sum;
+
+        }
+    </script>
+</body>
+
+</html>

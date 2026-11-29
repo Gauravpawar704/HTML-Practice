@@ -6,143 +6,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        body {
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        .bg-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-
-            width: 100vw;
-            height: 100vh;
-
-            object-fit: cover;
-            z-index: -1;
+        :root {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #f4f6ff;
+            background: #0c1020;
         }
 
-        .navbar {
-            width: 70%;
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 12px 20px;
-
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-
-            list-style: none;
-
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 16px;
-            transition: 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #ff4d4d;
-        }
-
-        .hero {
-            display: flex;
+        body {
             min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 18px;
+            background:
+                radial-gradient(ellipse at 15% 10%, rgba(108, 92, 231, 0.2), transparent 38%),
+                radial-gradient(ellipse at 90% 85%, rgba(35, 183, 166, 0.12), transparent 35%),
+                #0c1020;
+        }
+
+        .container {
+            width: min(100%, 620px);
+            padding: clamp(22px, 5vw, 40px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 24px;
+            background: rgba(20, 25, 45, 0.92);
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .eyebrow {
+            margin-bottom: 10px;
+            color: #a99cff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: clamp(1.7rem, 5vw, 2.2rem);
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            margin-bottom: 28px;
+            color: #a5acc3;
+            line-height: 1.5;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"] {
+            min-width: 0;
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            outline: none;
+            background: #0e1325;
+            color: #f4f6ff;
+            font: inherit;
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #9b8cff;
+            box-shadow: 0 0 0 3px rgba(155, 140, 255, 0.16);
+        }
+
+        button {
+            padding: 0 18px;
+            border: none;
+            border-radius: 12px;
+            background: #7965f2;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        button:hover {
+            background: #8c7bff;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #b2a7ff;
+            outline-offset: 3px;
+        }
+
+        ul {
+            list-style-type: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        li {
+            display: flex;
             align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            background: #191f35;
         }
 
-
-        .info h3 {
-            color: #f1f1f1;
-            font-size: 23px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            text-align: center;
+        li input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            accent-color: #8876ff;
+            cursor: pointer;
         }
 
-        header h1 {
-            color: #d4af37;
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+            color: #e7e9f4;
+        }
+
+        li.completed {
+            background: #151a2c;
+        }
+
+        li.completed span {
+            color: #858da5;
+            text-decoration: line-through;
+        }
+
+        li button {
+            flex: 0 0 auto;
+            padding: 8px 11px;
+            border: 1px solid rgba(255, 119, 139, 0.2);
+            background: rgba(255, 119, 139, 0.1);
+            color: #ff9aa9;
+            font-size: 0.82rem;
+        }
+
+        li button:hover {
+            background: rgba(255, 119, 139, 0.2);
+        }
+
+        .info {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .total-task,
+        .completed-card {
+            flex: 1;
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            background: #191f35;
+        }
+
+        .completed-card {
+            border-color: rgba(137, 119, 255, 0.3);
+            background: rgba(121, 101, 242, 0.12);
+        }
+
+        .info p:first-child {
+            margin-bottom: 7px;
+            color: #a5acc3;
+            font-size: 0.82rem;
+        }
+
+        .info p:last-child {
+            font-size: 1.55rem;
             font-weight: 700;
-            letter-spacing: 4px;
-            font-size: 45px;
-            font-family: Georgia, 'Times New Roman', Times, serif;
-            /* margin-top: 20px; */
-            text-align: center;
+            letter-spacing: -0.03em;
         }
 
-        .info p {
-            border: 2px solid white;
-            border-radius: 18px;
+        @media (max-width: 420px) {
+            body {
+                padding: 28px 14px;
+            }
 
-            font-family: cursive;
-            padding: 20px;
-            margin: 12px;
-            color: #f2f2f2;
+            .container {
+                padding: 22px 18px;
+            }
 
-            font-weight: 700;
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.7;
+            .input-container {
+                flex-direction: column;
+            }
 
-            text-align: left;
-            width: 50%;
+            .input-container button {
+                min-height: 42px;
+            }
         }
     </style>
 </head>
 
 <body>
-
-    <video class="bg-video" autoplay muted loop>
-        <source
-            src="Mysterious Dragon Samurai Kneeling at Torii Gate 4k Live Wallpaper - Live 4k Wallpaper (1080p, h264).mp4">
-    </video>
-    <header>
-        <H1>A WARRIOR</H1>
-        <nav class="navigation">
-            <ul class="navbar">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Context</a></li>
-                <li><a href="#">Suggestion</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section class="hero">
-            <div class="info">
-                <h3>ONCE WARRIOR,ALWAYS A WARRIOR</h3>
-                <P>The samurai were warriors shaped by discipline ,honor and courage.They adhered to principles of
-                    Bushido,approaching every challenge with composure and unwavering resolve. To a samurai, the sword
-                    represented more than a weapon: it symbolized resposiblity ,loyalty, and determenation.Whether facin
-                    victory or defeat, they maintained their diginty and refused to be governed by fear. A true warrior
-                    may
-                    set aside his sword,but the warrior within never truly fades.</P>
-                <p>Their leagacy reminds us that true strength is not measured onlt by physical power,but by the courage
-                    to
-                    stand firm ,the wisdom to act with restraint, and the resolve to remain qaitful to one's principles
-                </p>
+    <div class="container">
+        <p class="eyebrow">My tasks</p>
+        <h1>To-do list</h1>
+        <p class="subtitle">Add a task, then check it off when it's done.</p>
+        <div class="input-container">
+            <input type="text" name="" id="todo-input" placeholder="Add a new task...">
+            <button id="btnAdd">Add task</button>
+        </div>
+        <div class="info">
+            <div class="total-task">
+                <p>Total tasks</p>
+                <p class="total-task-count">0</p>
             </div>
-        </section>
-    </main>
-
+            <div class="completed-card">
+                <p>Completed</p>
+                <p class="completed-count">0/0</p>
+            </div>
+        </div>
+        <ul id="todo-list"></ul>
+    </div>
+    <script src="script.js"></script>
 </body>
-<footer>&copy this is page made for prove my self to i am the one who can also do</footer>
 
 </html>

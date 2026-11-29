@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    min-height: 100vh;
+    background: #000;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 500px;
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        ellipse,
+        #fff4c7 0%,
+        #ffb52c 18%,
+        #ff4500 40%,
+        #9b0000 58%,
+        transparent 75%
+    );
+
+    filter: blur(45px);
+    opacity: 0.85;
+
+    animation: glowMove 7s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    to {
+        transform: translate(-50%, -45%) scale(1.1);
+    }
+}
+    </style>
+</head>
+<body>
+    
+</body>
+</html>

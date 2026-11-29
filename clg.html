@@ -1,0 +1,395 @@
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Nested List</title>
+    <style>
+        ol {
+            color: red;
+        }
+
+        .inner{
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Nested List</h2>
+
+    <ol>
+        <li>Computer
+            <ol class="inner">
+                <li>Hardware</li>
+                <li>Software</li>
+            </ol>
+        </li>
+
+        <li>Programming
+            <ol class="inner">
+                <li>C</li>
+                <li>C++</li>
+            </ol>
+        </li>
+    </ol>
+
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Voter Registration Form</title>
+</head>
+<body>
+    <h2>Voter Registration Form</h2>
+    <form>
+        <label>Name:</label>
+        <input type="text" name="name">
+        <br><br>
+        <label>Address:</label>
+        <textarea name="address"></textarea>
+        <br><br>
+        <label>State:</label>
+        <input type="text" name="state">
+        <br><br>
+        <label>City:</label>
+        <input type="text" name="city">
+        <br><br>
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+    </form>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Palindrome Check</title>
+</head>
+<body>
+    <h2>Palindrome Check</h2>
+    <script>
+        let str = prompt("Enter a string:");
+            let rev = "";
+
+            for (let i = str.length - 1; i >= 0; i--) {
+                rev = rev + str[i];
+            }
+
+            if (str == rev) {
+                document.write("String is Palindrome");
+            }
+            else {
+                document.write("String is not Palindrome");
+            }
+    </script>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html>
+<style>
+    body {
+        background-color: lightblue;
+    }
+</style>
+<head>
+    <title>Gmail Hyperlink</title>
+</head>
+
+<body>
+    <h2>Click the Image to Open Gmail</h2>
+    <a href="https://mail.google.com/">
+        <img src="download.png" alt="Gmail" width="200">
+    </a>
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mouse Over Event</title>
+</head>
+
+<body>
+
+    <h2>Mouse Over Event</h2>
+
+    <button onmouseover="showMessage()">Move Mouse Here</button>
+
+    <p id="msg"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("msg").innerHTML = "Mouse is over the button!";
+        }
+    </script>
+
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>CSS Color</title>
+    <style>
+        p {
+            color: blue;
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>Tilak Maharashtra Vidyapeeth</p>
+
+</body>
+
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Odd Numbers</title>
+</head>
+<body>
+    <h2>Odd Numbers from Array</h2>
+    <script>
+        let arr = [];
+
+        for (let i = 0; i < 5; i++) {
+            arr[i] = Number(prompt("Enter number:"));
+        }
+
+        document.write("Odd numbers are: ");
+
+        for (let i = 0; i < 5; i++) {
+            if (arr[i] % 2 != 0) {
+                document.write(arr[i] + " ");
+            }
+        }
+    </script>
+</body>
+</html>-->
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <title>Courses and Subjects</title>
+    <style>
+        ol {
+            color: blue;
+        }
+
+        ul {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Courses and Subjects</h2>
+
+    <ol>
+        <li>BCA
+            <ul>
+                <li>C</li>
+                <li>C++</li>
+                <li>Java</li>
+            </ul>
+        </li>
+    </ol>
+
+</body>
+
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Universal Selector and Z-index</title>
+    <style>
+        * {
+            font-family: Arial;
+        }
+        .box1 {
+            background-color: red;
+            width: 200px;
+            height: 100px;
+            position: absolute;
+            top: 100px;
+            left: 50px;
+            z-index: 1;
+        }
+        .box2 {
+            background-color: blue;
+            width: 200px;
+            height: 100px;
+            position: absolute;
+            top: 150px;
+            left: 100px;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <h2>Universal Selector and Z-index</h2>
+    <div class="box1">Box 1</div>
+    <div class="box2">Box 2</div>
+</body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="checkbox" name="restaurant" value="restaurant 1">Restaurant 1 <br>
+    <input type="checkbox" name="restaurant" value="restaurant 2">Restaurant 2 <br>
+    <input type="checkbox" name="restaurant" value="restaurant 3">Restaurant 3 <br>
+    <input type="checkbox" name="restaurant" value="restaurant 4">Restaurant 4 <br><br>
+    <button onclick="showRestaurant()">Show restaurant</button>
+    <p id="result"></p>
+    <script>
+
+        function showRestaurant() {
+            let r = document.getElementsByName("restaurant");
+            let result = "";
+            let showResult = document.getElementById("result");
+            for (let i = 0; i < r.length; i++) {
+                if (r[i].checked) {
+                    result = result + r[i].value + "<br>";
+                }
+            }
+            showResult.innerHTML = result;
+        }
+    </script>
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        td {
+            width: 200px;
+            height: 30px;
+        }
+
+        .first{
+            background-color: blue;
+        }
+        .last{
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Table design</h2>
+    <table>
+        <tr class="first">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td rowspan="2"></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="last">
+            <td colspan="3"></td>
+        </tr>
+    </table>
+</body>
+
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Student marks</h2>
+    <table width="100%">
+        <tr>
+            <th>Name</th>
+            <th>Subjects</th>
+            <th>Marks</th>
+        </tr>
+
+        <tr>
+            <td rowspan="2">Gaurav</td>
+            <td>Adv web</td>
+            <td>80</td>
+        </tr>
+        <tr>
+            <td>OS</td>
+            <td>75</td>
+        </tr>
+
+
+        <tr>
+            <td rowspan="2">Meet</td>
+            <td>Adv web</td>
+            <td>80</td>
+        </tr>
+        <tr>
+            <td>OS</td>
+            <td>75</td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td colspan="2">Avg: 75.5</td>
+        </tr>
+    </table>
+</body>
+
+</html> -->

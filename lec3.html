@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="demio">Hello !!</h1>
+    <script>
+        let studentName = "Gaurav";
+        let age = 20;
+
+        console.log(studentName);
+        console.log(age);
+
+        console.log("This is a message from the script.");
+        setTimeout(() => {
+            console.log("This message will be displayed after 2 seconds.");
+        }, 5000);
+        console.log("This message will be displayed immediately.");
+
+        let totalPages = 161;
+        let totalWorkers = 2;
+        const halfPages = Math.ceil(totalPages / totalWorkers);
+        console.log("Total pages: ", halfPages);
+
+        let elementy = document.getElementById("demio");
+        elementy.textContent = "Gaurav";
+    </script>
+</body>
+
+</html>
