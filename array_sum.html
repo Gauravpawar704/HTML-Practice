@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" name="" id="number" placeholder="Enter number">
+    <button id="btn" onclick="addNumber()">Add Number</button>
+    <button id="btn" onclick="sum()">Sum</button>
+    <h3 id="result"></h3>
+    <p id="numbersList"></p>
+    <script>
+        let arr = [];
+        function addNumber() {
+            let input = document.getElementById("number");
+            if (input.value === "") {
+                alert("please enter number");
+                return;
+            }
+            arr.push(Number(input.value));
+            document.getElementById("numbersList").innerHTML = "Numbers: " + arr.join(", ");
+            input.value = "";
+            input.focus();
+        }
+        function sum() {
+            if (arr.length === 0) {
+                alert("No numbers to sum");
+                return;
+            }
+            let total = 0;
+            for (let i = 0; i < arr.length; i++) {
+                total += arr[i];
+            }
+            document.getElementById("result").innerHTML = "Sum: " + total;
+        }
+    </script>
+</body>
+
+</html>

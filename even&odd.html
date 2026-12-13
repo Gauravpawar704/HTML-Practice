@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Even and Odd Numbers</h1>
+    <label for="value">Enter number: </label>
+    <input type="number" name="value" id="number" placeholder="Enter number">
+    <button id="btn" onclick="check()">Check</button>
+    <h3 id="result"></h3>
+    <script>
+        function check() {
+            let number = document.getElementById("number").value;
+            if (number % 2 == 0) {
+                document.getElementById("result").innerHTML = number + " is an even number";
+            }
+            else {
+                document.getElementById("result").innerHTML = number + " is an odd number";
+            }
+        }
+    </script>
+</body>
+
+</html>

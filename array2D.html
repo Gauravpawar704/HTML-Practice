@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>2D array</h1>
+    <h2 id="result"></h2>
+    <script>
+        let arr = [];
+        for (let i = 0; i < 2; i++) {
+            arr[i] = [];
+
+            for (let j = 0; j < 3; j++) {
+                arr[i][j] = Number(prompt("Enter number: "));
+            }
+        }
+
+        document.getElementById("result").innerHTML = "2D Array:<br>" + arr.map(row => row.join(" ")).join("<br>");
+    </script>
+</body>
+
+</html>

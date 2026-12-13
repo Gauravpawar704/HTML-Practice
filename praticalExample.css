@@ -1,0 +1,11 @@
+#btn{
+    color: white;
+    background-color: #4CAF50;
+    border: 1px solid #4CAF50;
+    padding: 10px 20px;
+}
+
+#btn:hover{
+    background-color: white;
+    color: #18811b;
+}
